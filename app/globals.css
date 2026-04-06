@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Refined monochromatic palette with warm off-white and deep black */
+  --background: oklch(0.98 0.005 90);
+  --foreground: oklch(0.08 0.01 240);
+  --card: oklch(0.95 0.005 90);
+  --card-foreground: oklch(0.08 0.01 240);
+  --popover: oklch(0.98 0.005 90);
+  --popover-foreground: oklch(0.08 0.01 240);
+  --primary: oklch(0.08 0.01 240);
+  --primary-foreground: oklch(0.98 0.005 90);
+  --secondary: oklch(0.92 0.005 90);
+  --secondary-foreground: oklch(0.08 0.01 240);
+  --muted: oklch(0.9 0.005 90);
+  --muted-foreground: oklch(0.45 0.01 240);
+  --accent: oklch(0.08 0.01 240);
+  --accent-foreground: oklch(0.98 0.005 90);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.88 0.005 90);
+  --input: oklch(0.92 0.005 90);
+  --ring: oklch(0.08 0.01 240);
+  --radius: 0rem;
+  --sidebar: oklch(0.98 0.005 90);
+  --sidebar-foreground: oklch(0.08 0.01 240);
+  --sidebar-primary: oklch(0.08 0.01 240);
+  --sidebar-primary-foreground: oklch(0.98 0.005 90);
+  --sidebar-accent: oklch(0.92 0.005 90);
+  --sidebar-accent-foreground: oklch(0.08 0.01 240);
+  --sidebar-border: oklch(0.88 0.005 90);
+  --sidebar-ring: oklch(0.08 0.01 240);
+}
+
+.dark {
+  /* Dark mode with deep black and warm off-white text */
+  --background: oklch(0.08 0.01 240);
+  --foreground: oklch(0.95 0.005 90);
+  --card: oklch(0.12 0.01 240);
+  --card-foreground: oklch(0.95 0.005 90);
+  --popover: oklch(0.08 0.01 240);
+  --popover-foreground: oklch(0.95 0.005 90);
+  --primary: oklch(0.95 0.005 90);
+  --primary-foreground: oklch(0.08 0.01 240);
+  --secondary: oklch(0.15 0.01 240);
+  --secondary-foreground: oklch(0.95 0.005 90);
+  --muted: oklch(0.18 0.01 240);
+  --muted-foreground: oklch(0.55 0.01 240);
+  --accent: oklch(0.95 0.005 90);
+  --accent-foreground: oklch(0.08 0.01 240);
+  --border: oklch(0.2 0.01 240);
+  --input: oklch(0.15 0.01 240);
+  --ring: oklch(0.95 0.005 90);
+}
+
+@theme inline {
+  /* Updated fonts: Plus Jakarta Sans for body, Geist Sans for headings, Geist Mono for numbers */
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* Hide default scrollbar for smooth scroll experience */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide native cursor when custom cursor is active */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* Selection */
+::selection {
+  background: oklch(0.08 0.01 240 / 0.15);
+}
+
+.dark ::selection {
+  background: oklch(0.95 0.005 90 / 0.2);
+}
+
+/* Text reveal animation styles */
+.char {
+  display: inline-block;
+  transform-origin: bottom;
+}
+
+.word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+/* Smooth image reveal */
+.img-reveal {
+  clip-path: inset(100% 0 0 0);
+}
+
+.img-reveal.revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Horizontal scroll section */
+.horizontal-scroll-section {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+/* Magnetic button effect */
+.magnetic-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Line animation */
+.line-draw {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.line-draw.active {
+  transform: scaleX(1);
+}
