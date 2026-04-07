@@ -32,10 +32,6 @@ export const heroContent = {
     name: "Safaricom PLC",
     href: "https://www.safaricom.co.ke/",
   },
-  previousCompany: {
-    name: "Payd",
-    href: "https://payd.money/",
-  },
   description:
     "Crafting digital experiences at the intersection of design and engineering. I transform complex ideas into elegant, user-centered solutions.",
 }
@@ -138,7 +134,7 @@ export const aboutContent = {
   title: "I'm a software engineer based in Nairobi, Kenya, passionate about building products that live at the intersection of",
   titleHighlight: "design and technology",
   paragraphs: [
-    "With experience at companies like Safaricom and Payd, I've had the opportunity to work on products that impact millions of users. I specialize in full-stack development, with a focus on creating performant, accessible, and visually refined web applications.",
+    "With experience at companies like Safaricom, I've had the opportunity to work on products that impact millions of users. I specialize in full-stack development, with a focus on creating performant, accessible, and visually refined web applications.",
     "When I'm not coding, you'll find me exploring new technologies, contributing to open source, or experimenting with creative coding and hardware projects.",
   ],
   profileImage: "/profile.jpeg",
