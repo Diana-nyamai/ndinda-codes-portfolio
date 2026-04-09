@@ -11,17 +11,17 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#fafaf9',
     icons: [
       {
-        src: '/favicon.ico',
+        src: '/favicon.png',
         sizes: 'any',
-        type: 'image/x-icon',
+        type: 'image/png',
       },
       {
-        src: '/icon-192.png',
+        src: '/favicon.png',
         sizes: '192x192',
         type: 'image/png',
       },
       {
-        src: '/icon-512.png',
+        src: '/favicon.png',
         sizes: '512x512',
         type: 'image/png',
       },
